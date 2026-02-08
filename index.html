@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6eb;
+      text-align: center;
+      padding: 30px 15px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 26px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    /* PAGE TRANSITION */
+    .page {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all 0.6s ease;
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 0;
+    }
+
+    .page.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #buttons {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      height: 220px;
+      margin: 30px auto;
+    }
+
+    button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      position: absolute;
+      width: 120px;
+      transition: transform 0.2s ease;
+    }
+
+    .yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 50%;
+      top: 30px;
+      transform: translateX(-50%);
+    }
+
+    .noBtn {
+      background: #999;
+      color: white;
+      left: 50%;
+      top: 110px;
+      transform: translateX(-50%);
+    }
+
+    /* HEARTS */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 26px;
+      animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>Hi baby ❤️</h1>
+  <p>Can I ask you something? 🥺</p>
+
+  <div id="buttons">
+    <button class="yesBtn" onclick="goToPage(2)">YES 💕</button>
+    <button class="noBtn" ontouchstart="moveNo(this)" onclick="moveNo(this)">NO 😅</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Hi Babu ❤️</h1>
+  <p>Would you like to be my Valentine’s date? 💘</p>
+
+  <div id="buttons">
+    <button class="yesBtn" onclick="valentineYes()">YES 💖</button>
+    <button class="noBtn" ontouchstart="moveNo(this)" onclick="moveNo(this)">NO 😅</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1>YAAYY !! <br> I love you 💞</h1>
+  <p>Thank you for making me the happiest 🥰🌹</p>
+</div>
+
+<script>
+  const herName = "Babu";
+  let noScale = 1;
+
+  function goToPage(num) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(`page${num}`).classList.add("active");
+  }
+
+  function valentineYes() {
+    goToPage(3);
+
+    for (let i = 0; i < 30; i++) {
+      createHeart();
+    }
+  }
+
+  function moveNo(button) {
+    const container = button.parentElement;
+
+    const maxX = container.clientWidth - button.clientWidth;
+    const maxY = container.clientHeight - button.clientHeight;
+
+    button.style.left = Math.random() * maxX + "px";
+    button.style.top = Math.random() * maxY + "px";
+    button.style.transform = `scale(${noScale})`;
+
+    noScale -= 0.05; // 👈 shrinks every dodge
+    if (noScale < 0.5) noScale = 0.5;
+
+    if (navigator.vibrate) navigator.vibrate(80);
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+</script>
+
+</body>
+</html>
